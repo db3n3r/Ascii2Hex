@@ -8,11 +8,10 @@ function bytesToHex(bytes, { uppercase = false, separator = "" } = {}) {
 }
 
 function cleanHexInput(str) {
-  // Remove 0x/0X, espaços, quebras e separadores comuns
+  // Remove só 0x/0X, espaços, quebras de linha e ":"
   return str
     .replace(/0x/gi, " ")
-    .replace(/[^0-9a-fA-F]/g, "") // mantém só hex
-    .trim();
+    .replace(/[\s:]/g, ""); // o resto fica para a validação acusar
 }
 
 function isHex(str) {
